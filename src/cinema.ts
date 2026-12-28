@@ -86,22 +86,72 @@ export function buscarAsientosContiguos(): string {
   return "No hay dos asientos juntos disponibles.";
 }
 
-const asientos = inicializarAsientos();
-mostrarSala(asientos);
+let asientos: number[][] = [];
 
-console.log(reservarAsiento(1, 1));
-console.log(reservarAsiento(1, 1));
+for (let escenario = 1; escenario <= 4; escenario++) {
+  asientos = inicializarAsientos();
+  let disponiblesEsperados = 80;
+  let ocupadosEsperados = 0;
+  let busquedaEsperada = "Asientos disponibles juntos: fila 1, columnas 1 y 2.";
 
-const contadores = contarAsientos();
-console.log("Asientos disponibles: " + contadores[0]);
-console.log("Asientos ocupados: " + contadores[1]);
+  if (escenario === 1) {
+    console.log("\n1. SALA VACIA");
+  } else if (escenario === 2) {
+    console.log("\n2. SALA PARCIALMENTE OCUPADA");
+    console.log(reservarAsiento(1, 1));
+    console.log(reservarAsiento(1, 2));
+    console.log(reservarAsiento(2, 5));
+    disponiblesEsperados = 77;
+    ocupadosEsperados = 3;
+    busquedaEsperada = "Asientos disponibles juntos: fila 1, columnas 3 y 4.";
+  } else if (escenario === 3) {
+    console.log("\n3. SALA CASI LLENA");
 
-const totalAsientos = contadores[0] + contadores[1];
+    for (let fila = 1; fila <= 8; fila++) {
+      for (let columna = 1; columna <= 10; columna++) {
+        if (fila !== 1 || (columna !== 1 && columna !== 5 && columna !== 10)) {
+          reservarAsiento(fila, columna);
+        }
+      }
+    }
 
-if (totalAsientos === 80) {
+    disponiblesEsperados = 3;
+    ocupadosEsperados = 77;
+    busquedaEsperada = "No hay dos asientos juntos disponibles.";
+  } else {
+    console.log("\n4. SALA COMPLETAMENTE LLENA");
+
+    for (let fila = 1; fila <= 8; fila++) {
+      for (let columna = 1; columna <= 10; columna++) {
+        reservarAsiento(fila, columna);
+      }
+    }
+
+    disponiblesEsperados = 0;
+    ocupadosEsperados = 80;
+    busquedaEsperada = "No hay dos asientos juntos disponibles.";
+  }
+
+  mostrarSala(asientos);
+
+  const contadores = contarAsientos();
+  console.log("Asientos disponibles: " + contadores[0]);
+  console.log("Asientos ocupados: " + contadores[1]);
+
+  const totalAsientos = contadores[0] + contadores[1];
   console.log("Total de asientos: " + totalAsientos);
-} else {
-  console.error("Error: el total de asientos debe ser 80.");
-}
 
-console.log(buscarAsientosContiguos());
+  const resultadoBusqueda = buscarAsientosContiguos();
+  console.log(resultadoBusqueda);
+
+  if (
+    contadores[0] === disponiblesEsperados &&
+    contadores[1] === ocupadosEsperados &&
+    totalAsientos === 80 &&
+    resultadoBusqueda === busquedaEsperada
+  ) {
+    console.log("Comprobaciones correctas.");
+  } else {
+    console.error("Error: los resultados no coinciden con lo esperado.");
+  }
+}
