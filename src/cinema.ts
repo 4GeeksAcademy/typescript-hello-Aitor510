@@ -70,6 +70,22 @@ export function contarAsientos(): number[] {
   return [disponibles, ocupados];
 }
 
+export function buscarAsientosContiguos(): string {
+  for (let fila = 0; fila < asientos.length; fila++) {
+    for (let columna = 0; columna < asientos[fila].length - 1; columna++) {
+      if (
+        asientos[fila][columna] === 0 &&
+        asientos[fila][columna + 1] === 0
+      ) {
+        return "Asientos disponibles juntos: fila " + (fila + 1) +
+          ", columnas " + (columna + 1) + " y " + (columna + 2) + ".";
+      }
+    }
+  }
+
+  return "No hay dos asientos juntos disponibles.";
+}
+
 const asientos = inicializarAsientos();
 mostrarSala(asientos);
 
@@ -87,3 +103,5 @@ if (totalAsientos === 80) {
 } else {
   console.error("Error: el total de asientos debe ser 80.");
 }
+
+console.log(buscarAsientosContiguos());
