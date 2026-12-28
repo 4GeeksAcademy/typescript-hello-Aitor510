@@ -36,5 +36,25 @@ export function mostrarSala(asientos: number[][]): void {
   }
 }
 
+export function reservarAsiento(fila: number, columna: number): string {
+  if (
+    fila < 1 || fila > asientos.length ||
+    columna < 1 || columna > asientos[0].length ||
+    fila % 1 !== 0 || columna % 1 !== 0
+  ) {
+    return "La fila o la columna indicada no es valida.";
+  }
+
+  if (asientos[fila - 1][columna - 1] === 0) {
+    asientos[fila - 1][columna - 1] = 1;
+    return "Reserva realizada correctamente.";
+  } else {
+    return "El asiento ya esta ocupado.";
+  }
+}
+
 const asientos = inicializarAsientos();
 mostrarSala(asientos);
+
+console.log(reservarAsiento(1, 1));
+console.log(reservarAsiento(1, 1));
