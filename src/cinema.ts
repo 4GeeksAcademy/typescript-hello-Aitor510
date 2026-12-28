@@ -1,3 +1,4 @@
+// Crea 8 filas de 10 asientos libres.
 export function inicializarAsientos(): number[][] {
   const asientos: number[][] = [];
 
@@ -12,6 +13,7 @@ export function inicializarAsientos(): number[][] {
   return asientos;
 }
 
+// Muestra las filas y columnas con L para libres y X para ocupados.
 export function mostrarSala(asientos: number[][]): void {
   let numerosColumnas = "   ";
 
@@ -36,6 +38,7 @@ export function mostrarSala(asientos: number[][]): void {
   }
 }
 
+// Comprueba la posicion y reserva el asiento solo si esta libre.
 export function reservarAsiento(fila: number, columna: number): string {
   if (
     fila < 1 || fila > asientos.length ||
@@ -53,6 +56,7 @@ export function reservarAsiento(fila: number, columna: number): string {
   }
 }
 
+// Cuenta los asientos y devuelve [disponibles, ocupados].
 export function contarAsientos(): number[] {
   let disponibles = 0;
   let ocupados = 0;
@@ -70,6 +74,7 @@ export function contarAsientos(): number[] {
   return [disponibles, ocupados];
 }
 
+// Devuelve el primer par libre de la misma fila, sin reservarlo.
 export function buscarAsientosContiguos(): string {
   for (let fila = 0; fila < asientos.length; fila++) {
     for (let columna = 0; columna < asientos[fila].length - 1; columna++) {
