@@ -53,8 +53,37 @@ export function reservarAsiento(fila: number, columna: number): string {
   }
 }
 
+export function contarAsientos(): number[] {
+  let disponibles = 0;
+  let ocupados = 0;
+
+  for (let fila = 0; fila < asientos.length; fila++) {
+    for (let columna = 0; columna < asientos[fila].length; columna++) {
+      if (asientos[fila][columna] === 0) {
+        disponibles++;
+      } else {
+        ocupados++;
+      }
+    }
+  }
+
+  return [disponibles, ocupados];
+}
+
 const asientos = inicializarAsientos();
 mostrarSala(asientos);
 
 console.log(reservarAsiento(1, 1));
 console.log(reservarAsiento(1, 1));
+
+const contadores = contarAsientos();
+console.log("Asientos disponibles: " + contadores[0]);
+console.log("Asientos ocupados: " + contadores[1]);
+
+const totalAsientos = contadores[0] + contadores[1];
+
+if (totalAsientos === 80) {
+  console.log("Total de asientos: " + totalAsientos);
+} else {
+  console.error("Error: el total de asientos debe ser 80.");
+}
